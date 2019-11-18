@@ -149,15 +149,29 @@ NOTE: Set up ESLint and Prettier plugins in VSCode as well.
   ...
   "lint": "eslint . && flow"
 }
+
+or 
+
+"scripts": {
+  ...
+  "flow": "flow"
+}
 ```
 
-4. Start using [Flow](https://flow.org/) adding `// @flow` on top of any files you want to type check
+4. Start using [Flow](https://flow.org/en/docs/usage/) by adding `// @flow` on top of any files you want to type check
+
+5. Run `npm run lint` (first option) or `npm run flow` to check for errors
+
+***
+NOTE: Set up Flow Language Support plugin in VSCode as well.
+***
 
 ### Links
 
 - [Adding Flow to Create React App](https://create-react-app.dev/docs/adding-flow/)
 - [Why use static types in JavaScript?](https://medium.com/free-code-camp/why-use-static-types-in-javascript-part-1-8382da1e0adb)
 - [Flow-typed at Github](https://github.com/flow-typed/flow-typed)
+- [Flow for VSCode](https://github.com/flowtype/flow-for-vscode)
 
 ## material UI for React
 
