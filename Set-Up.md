@@ -45,7 +45,7 @@ export default App
 - [Create React App](https://create-react-app.dev/)
 - [Create React App at Github](https://github.com/facebook/create-react-app)
 
-## ESLint and Prettifier
+## ESLint and Prettier
 
 Create React App already has a basic ESLint configuration, but it can be extended.
 
