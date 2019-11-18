@@ -173,6 +173,40 @@ NOTE: Set up Flow Language Support plugin in VSCode as well.
 - [Flow-typed at Github](https://github.com/flow-typed/flow-typed)
 - [Flow for VSCode](https://github.com/flowtype/flow-for-vscode)
 
+## React Testing Library
+
+1. Run `npm install --save @testing-library/jest-dom @testing-library/react @testing-library/react-hooks`
+
+2. Create _src/setupTests.js_ file 
+
+```
+// react-testing-library renders your components to document.body,
+// this adds jest-dom's custom assertions
+import '@testing-library/jest-dom/extend-expect'
+```
+
+3. Update _src/App.test.js_ file
+
+```
+import React from 'react'
+import { render } from '@testing-library/react'
+import App from './App'
+
+it('renders without crashing', () => {
+  const { getByText } = render(<App />)
+  expect(getByText('App')).toBeInTheDocument()
+})
+```
+
+4. Run `npm test`
+
+### Links
+
+- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
+- [React Testing Library Examples](https://codesandbox.io/s/github/kentcdodds/react-testing-library-examples)
+- [React Testing Library for Create React App](https://create-react-app.dev/docs/running-tests/#option-2-react-testing-library)
+- [jest-dom](https://github.com/testing-library/jest-dom#custom-matchers)
+
 ## material UI for React
 
 ## Accessibility
@@ -189,4 +223,3 @@ Run `npm install react-scripts@latest` to update
 
 ## TODO
 
-- Check out [Code splitting](https://create-react-app.dev/docs/code-splitting) and [](https://serverless-stack.com/chapters/code-splitting-in-create-react-app.html)
