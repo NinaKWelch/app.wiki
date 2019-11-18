@@ -266,6 +266,14 @@ const App = () => {
 }
 ```
 
+***
+NOTE: you may need to [configure your production server](https://create-react-app.dev/docs/deployment#serving-apps-with-client-side-routing) to support client-side routing 
+***
+
+### Links
+
+- [Adding React Router to Create React App](https://create-react-app.dev/docs/adding-a-router)
+
 ## material UI for React
 
 ## Accessibility
