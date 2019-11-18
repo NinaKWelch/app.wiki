@@ -1,10 +1,12 @@
-## Create React App
+# Create React App
+
+## New Create React App project with Git
 
 1. Create a GitHub repository
 
-2. Create a local react app with command `npx create-react-app app`
+2. Create a local react app with command `npx create-react-app app-name`
 
-3. Navigate to the root directory with command `cd app`
+3. Navigate to the root directory with command `cd app-name`
 
 4. Run `git push origin master` (new: create react app does the initial commit automatically)
 
@@ -13,7 +15,7 @@
 6. Change the app title in _public/index.html_
 
 ```
-<title>Front-end development by Nina Welch</title>
+<title>App Title</title>
 ```
 
 7. Remove _logo.svg_, _App.css_ and _index.css_ files form _src_ folder
@@ -47,7 +49,7 @@ export default App
 
 Create React App already has a basic ESLint configuration, but it can be extended.
 
-Using AirBnB's linting guidelines makes reading and maintaining code easier. Prettier will fix and beautify code automatically in line with ESLint configuration.
+Applying AirBnB's linting guidelines makes reading and maintaining code easier. Prettier will fix and beautify code automatically in line with ESLint configuration.
 
 1. Run `npm install --save-dev eslint-config-airbnb eslint-config-prettier eslint-plugin-jsx-a11y eslint-plugin-prettier prettier`
 
@@ -73,14 +75,15 @@ Using AirBnB's linting guidelines makes reading and maintaining code easier. Pre
       "react/jsx-filename-extension": [1, { "extensions": [".js", ".jsx"] }],
       "prettier/prettier": [
         "error", {
-          "semi": false
+          "semi": false,
+          "singleQuote": true
         }
       ]
     }
   }
 ```
 
-3. Add lint to scripts in _package.json_
+3. Add `lint` to scripts in _package.json_
 
 ```
   "scripts": {
@@ -89,11 +92,9 @@ Using AirBnB's linting guidelines makes reading and maintaining code easier. Pre
   },
 ```
 
-4. Run `npm run lint` to lint the code
+4. Run `npm run lint` to lint the code and fix errors
 
-Configuring ESLint and Prettier can also be done with VSCode plugins.
-
-You can run linting and prettify checks and fixes before every git commit by installing [Husky](https://github.com/typicode/husky) and [Lint Staged](https://github.com/okonet/lint-staged).
+You can check and fix linting on all staged files before every git commit by installing [Husky](https://github.com/typicode/husky) and [Lint Staged](https://github.com/okonet/lint-staged).
 
 5. Run `npm install --save-dev husky lint-staged`
 
@@ -116,7 +117,7 @@ You can run linting and prettify checks and fixes before every git commit by ins
 }
 ```
 
-Now before every commit, **Husky** calls **Lint Staged** to run **eslint** and **prettier** command only on staged files.
+*** NOTE: Set up ESLint and Prettier plugins in VSCode as well. ***
 
 ### Links
 
