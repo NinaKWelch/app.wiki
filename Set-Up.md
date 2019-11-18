@@ -158,7 +158,7 @@ or
 }
 ```
 
-4. Start using [Flow](https://flow.org/en/docs/usage/) by adding `// @flow` on top of any files you want to type check
+4. Add `// @flow` on top of any files you want to type check and [start using Flow](https://flow.org/en/docs/usage/)
 
 5. Run `npm run lint` (first option) or `npm run flow` to check for errors
 
@@ -175,13 +175,12 @@ NOTE: Set up Flow Language Support plugin in VSCode as well.
 
 ## React Testing Library
 
-1. Run `npm install --save @testing-library/jest-dom @testing-library/react @testing-library/react-hooks`
+1. Run `npm install --save @testing-library/jest-dom @testing-library/react`
 
 2. Create _src/setupTests.js_ file 
 
 ```
-// react-testing-library renders your components to document.body,
-// this adds jest-dom's custom assertions
+// add custom jest matchers from jest-dom
 import '@testing-library/jest-dom/extend-expect'
 ```
 
@@ -206,6 +205,66 @@ it('renders without crashing', () => {
 - [React Testing Library Examples](https://codesandbox.io/s/github/kentcdodds/react-testing-library-examples)
 - [React Testing Library for Create React App](https://create-react-app.dev/docs/running-tests/#option-2-react-testing-library)
 - [jest-dom](https://github.com/testing-library/jest-dom#custom-matchers)
+
+## React Router
+
+1. Run `npm install --save react-router-dom`
+
+2. Create _src/components_ folder
+
+3. Create _src/components/Home.js_, _src/components/Portfolio.js_, _src/components/About.js_ and _src/components/Contact.js_ files
+
+4. To create react arrow function component fast, type `rafce` on each
+
+5. Add basic routing for _App.js_
+
+```
+import React from 'react'
+import { BrowserRouter as Router, Switch, Route, Link } from 'react-router-dom'
+import Home from './components/Home'
+import Portfolio from './components/Portfolio'
+import About from './components/About'
+import Contact from './components/Contact'
+
+const App = () => {
+  return (
+    <Router>
+      <div>
+        App
+        <ul>
+          <li>
+            <Link to="/">Home</Link>
+          </li>
+          <li>
+            <Link to="/portfolio">Portfolio</Link>
+          </li>
+          <li>
+            <Link to="/about">About</Link>
+          </li>
+          <li>
+            <Link to="/contact">Contact</Link>
+          </li>
+        </ul>
+
+        <Switch>
+          <Route exact path="/">
+            <Home />
+          </Route>
+          <Route path="/portfolio">
+            <Portfolio />
+          </Route>
+          <Route path="/about">
+            <About />
+          </Route>
+          <Route path="/contact">
+            <Contact />
+          </Route>
+        </Switch>
+      </div>
+    </Router>
+  )
+}
+```
 
 ## material UI for React
 
