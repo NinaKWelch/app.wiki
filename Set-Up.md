@@ -60,12 +60,10 @@ Applying AirBnB's linting guidelines makes reading and maintaining code easier. 
     "extends": [
       "react-app",
       "airbnb",
-      "plugin:jsx-a11y/recommended",
       "prettier",
       "prettier/react"
     ],
     "plugins": [
-      "jsx-a11y",
       "prettier"
     ],
     "rules": {
@@ -128,7 +126,44 @@ NOTE: Set up ESLint and Prettier plugins in VSCode as well.
 - [Setting up Your Editor](https://create-react-app.dev/docs/setting-up-your-editor/)
 - [Configuring Prettier](https://prettier.io/docs/en/options.html)
 
+## Type checking with Flow
+
+1. Run `npm install --save-dev flow-bin flow-typed`
+
+2. Create _.flowconfig_ file in the project root folder
+
+```
+[ignore]
+<PROJECT_ROOT>/node_modules/.*
+[include]
+[libs]
+[lints]
+[options]
+[strict]
+```
+
+3. Include Flow in _package.json_
+
+```
+"scripts": {
+  ...
+  "lint": "eslint . && flow"
+}
+```
+
+4. Start using [Flow](https://flow.org/) adding `// @flow` on top of any files you want to type check
+
+### Links
+
+- [Adding Flow to Create React App](https://create-react-app.dev/docs/adding-flow/)
+- [Why use static types in JavaScript?](https://medium.com/free-code-camp/why-use-static-types-in-javascript-part-1-8382da1e0adb)
+- [Flow-typed at Github](https://github.com/flow-typed/flow-typed)
+
 ## material UI for React
+
+## Accessibility
+
+Have a look at [React Axe](https://github.com/dequelabs/react-axe)
 
 ## Deployment 
 
@@ -136,6 +171,8 @@ Run `npm run build` to create minified production build
 
 ## Updates
 
-### Create React App
+Run `npm install react-scripts@latest` to update
 
-Run `npm install react-scripts@latest` to update 
+## TODO
+
+- Check out [Code splitting](https://create-react-app.dev/docs/code-splitting) and [](https://serverless-stack.com/chapters/code-splitting-in-create-react-app.html)
