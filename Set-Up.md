@@ -117,7 +117,9 @@ You can check and fix linting on all staged files before every git commit by ins
 }
 ```
 
-*** NOTE: Set up ESLint and Prettier plugins in VSCode as well. ***
+***
+NOTE: Set up ESLint and Prettier plugins in VSCode as well.
+***
 
 ### Links
 
