@@ -312,9 +312,73 @@ NOTE: Remember to [configure production server](https://create-react-app.dev/doc
 
 ### Links
 
+- [React Router](https://reacttraining.com/react-router/)
 - [Adding React Router to Create React App](https://create-react-app.dev/docs/adding-a-router)
 
 ## material UI for React
+
+1. Run `npm install @material-ui/core`
+
+2. Run `npm install @material-ui/icons`
+
+3. Add content to meta viewport in _public/index.html_ 
+
+```
+<head>
+  ...
+  <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no" />
+  ...
+</head>
+```
+
+4. Add Roboto font to the head of _public/index.html_ 
+
+```
+<head>
+  ...
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" />
+</head>
+```
+
+5. Create _src_theme.js_ file (default theme styles)
+
+```
+import { createMuiTheme, responsiveFontSizes } from '@material-ui/core/styles';
+
+const theme = createMuiTheme({
+  palette: {
+    // add palette
+  },
+  overrides: {
+    // add overrides
+  }
+})
+
+export default responsiveFontSizes(theme)
+```
+
+6. Import theme styles to _index.js_
+
+```
+...
+import CssBaseline from '@material-ui/core/CssBaseline'
+import { ThemeProvider } from '@material-ui/core/styles'
+import theme from './theme'
+
+ReactDOM.render(
+  <ThemeProvider theme={theme}>
+    <CssBaseline />
+    <App />
+  </ThemeProvider>,
+  document.getElementById('root')
+)
+```
+
+7 Start using [material UI styles](https://material-ui.com/styles/basics/)
+
+### Links
+
+- [Material UI](https://material-ui.com/)
 
 ## Accessibility
 
