@@ -374,7 +374,7 @@ ReactDOM.render(
 )
 ```
 
-7 Start using [material UI styles](https://material-ui.com/styles/basics/)
+7. Start using [material UI styles](https://material-ui.com/getting-started/usage/)
 
 ### Links
 
