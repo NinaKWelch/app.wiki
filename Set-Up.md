@@ -340,7 +340,7 @@ NOTE: Remember to [configure production server](https://create-react-app.dev/doc
 </head>
 ```
 
-5. Create _src_theme.js_ file (default theme styles)
+5. Create _src/theme.js_ file (default theme styles)
 
 ```
 import { createMuiTheme, responsiveFontSizes } from '@material-ui/core/styles';
