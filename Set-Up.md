@@ -315,7 +315,7 @@ NOTE: Remember to [configure production server](https://create-react-app.dev/doc
 - [React Router](https://reacttraining.com/react-router/)
 - [Adding React Router to Create React App](https://create-react-app.dev/docs/adding-a-router)
 
-## material UI for React
+## Material UI for React
 
 1. Run `npm install @material-ui/core`
 
