@@ -206,59 +206,99 @@ it('renders without crashing', () => {
 - [React Testing Library for Create React App](https://create-react-app.dev/docs/running-tests/#option-2-react-testing-library)
 - [jest-dom](https://github.com/testing-library/jest-dom#custom-matchers)
 
+## Basic Components
+
+1. Create _src/components_ folder
+
+2. Create _src/components/Portfolio.js_, _src/components/About.js_, _src/components/Contact.js_ and _src/components/Footer.js_ files
+
+3. To create react arrow function component fast, type `rafce` on each
+
+4. Create Create _src/components/Home.js_ file 
+
+```
+import React from 'react'
+import Portfolio from './Portfolio'
+import About from './About'
+import Contact from './Contact'
+import Footer from './Footer'
+
+const Home = () => {
+  return (
+    <div>
+      <Portfolio />
+      <About />
+      <Contact />
+      <Footer />
+    </div>
+  )
+}
+
+export default Home
+```
+
 ## React Router
 
 1. Run `npm install --save react-router-dom`
 
-2. Create _src/components_ folder
-
-3. Create _src/components/Home.js_, _src/components/Portfolio.js_, _src/components/About.js_ and _src/components/Contact.js_ files
-
-4. To create react arrow function component fast, type `rafce` on each
-
-5. Add basic routing for _App.js_
+2. Create _src/components/Header.js_ file 
 
 ```
 import React from 'react'
-import { BrowserRouter as Router, Switch, Route, Link } from 'react-router-dom'
-import Home from './components/Home'
-import Portfolio from './components/Portfolio'
-import About from './components/About'
-import Contact from './components/Contact'
+import { Link } from 'react-router-dom'
 
-const App = () => {
+const Header = () => {
   return (
-    <Router>
-      <div>
-        App
+    <>
+      <header>
+        <Link to="/">
+          <h1>Nina Welch</h1>
+        </Link>
         <ul>
           <li>
             <Link to="/">Home</Link>
           </li>
           <li>
-            <Link to="/portfolio">Portfolio</Link>
+            <a href="/#portfolio">Portfolio</a>
           </li>
           <li>
-            <Link to="/about">About</Link>
+            <a href="/#about">About</a>
           </li>
           <li>
-            <Link to="/contact">Contact</Link>
+            <a href="/#contact">Contact</a>
           </li>
         </ul>
+      </header>
+    </>
+  )
+}
 
+export default Header
+```
+
+3. Add basic routing for _App.js_
+
+```
+...
+import {
+  BrowserRouter as Router,
+  Switch,
+  Route,
+  Redirect
+} from 'react-router-dom'
+import Header from './components/Header'
+import Home from './components/Home'
+
+const App = () => {
+  return (
+    <Router>
+      <div>
+        <Header />
         <Switch>
           <Route exact path="/">
             <Home />
           </Route>
-          <Route path="/portfolio">
-            <Portfolio />
-          </Route>
-          <Route path="/about">
-            <About />
-          </Route>
-          <Route path="/contact">
-            <Contact />
-          </Route>
+          <Redirect from="*" to="/" />
         </Switch>
       </div>
     </Router>
@@ -267,7 +307,7 @@ const App = () => {
 ```
 
 ***
-NOTE: Remember to [configure production server](https://create-react-app.dev/docs/deployment#serving-apps-with-client-side-routing) to support client-side routing if needed
+NOTE: Remember to [configure production server](https://create-react-app.dev/docs/deployment#serving-apps-with-client-side-routing) to support client-side routing if needed.
 ***
 
 ### Links
